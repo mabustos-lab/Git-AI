@@ -19,7 +19,7 @@ except ImportError:
     genai = None
 
 
-PROMPT = (
+COMMIT_PROMPT = (
     "Genera un mensaje de commit de Git conciso y profesional basado en el siguiente 'git diff'. "
     "Usa el formato de Commits Convencionales (ej. 'feat: Añadir botón de inicio de sesión' o 'fix: solucionar una fuga de memoria'), el resumen solo puede ser máximo 50 caracteres. "
     "La segunda linea debe estar en blanco."
@@ -128,7 +128,7 @@ def handle_commit(args):
     print(f"Generando mensaje de commit con {provider} para {repo_path}...")
 
     try:
-        commit_message = generate_text(diff, PROMPT, args.ollama)
+        commit_message = generate_text(diff, COMMIT_PROMPT, args.ollama)
     except Exception as e:
         print(f"Error al generar el mensaje: {e}")
         sys.exit(1)
