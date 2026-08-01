@@ -24,6 +24,16 @@ PROMPT = (
     "Devuelve ÚNICAMENTE el texto del commit, formato markdown y en español."
 )
 
+PR_PROMPT = (
+    "Genera una descripción de Pull Request profesional y detallada basada en el siguiente 'git diff'. "
+    "La respuesta debe estar en formato Markdown y en español, incluyendo las siguientes secciones:\n"
+    "1. **Título**: Un título conciso y descriptivo para el PR.\n"
+    "2. **Resumen**: Una descripción general de los cambios y el objetivo principal.\n"
+    "3. **Lista Detallada de Cambios**: Una lista con viñetas de los cambios técnicos específicos realizados.\n"
+    "4. **Impacto**: Una sección que explique cómo afectan estos cambios al sistema, posibles efectos secundarios o riesgos.\n"
+    "Devuelve ÚNICAMENTE el contenido del PR en Markdown."
+)
+
 def copy_to_clipboard(text):
     if pyperclip is None:
         print("Error: La librería 'pyperclip' no está instalada. Ejecuta 'pip install pyperclip' para usar la opción --copy.")
@@ -39,6 +49,15 @@ def get_git_diff(repo_path):
         return diff.strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         print(f"Error: No se pudo ejecutar git diff en '{repo_path}'. ¿Es un repositorio de Git?")
+        sys.exit(1)
+
+def get_pr_diff(repo_path, target_branch):
+    try:
+        # git diff target...HEAD gets changes since diverged from target
+        diff = subprocess.check_output(["git", "diff", f"{target_branch}...HEAD"], text=True, cwd=repo_path, encoding="utf-8", errors="replace")
+        return diff.strip()
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        print(f"Error: No se pudo obtener el diff contra la rama '{target_branch}': {e}")
         sys.exit(1)
 
 def generate_with_gemini(diff_text):
