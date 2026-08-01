@@ -1,0 +1,11 @@
+1. Refactor `generate_with_gemini` and `generate_with_ollama` to accept a `prompt` argument.
+2. Create a helper function `truncate_diff(diff_text, limit=10000)`.
+3. Create `handle_commit(args)`:
+    - Logic for commit generation: `get_git_diff` -> `truncate_diff` -> `generate_text` -> display -> prompt for commit.
+    - Handle `--copy`.
+4. Create `handle_pr(args)`:
+    - Logic for PR generation: `get_pr_diff` -> `truncate_diff` -> `generate_text` -> display.
+    - Handle `--copy`.
+5. Update `main()` to use subparsers (`commit` and `pr`) as specified in the brief.
+6. Verify that all output is in Spanish and PRs are Markdown (already in prompts).
+7. Ensure `target` branch is required for `pr`.
