@@ -22,9 +22,9 @@ except ImportError:
 COMMIT_PROMPT = (
     "Genera un mensaje de commit de Git conciso y profesional basado en el siguiente 'git diff'. "
     "Usa el formato de Commits Convencionales (ej. 'feat: Añadir botón de inicio de sesión' o 'fix: solucionar una fuga de memoria'), el resumen solo puede ser máximo 50 caracteres. "
-    "La segunda linea debe estar en blanco."
-    "La tercera linea debe ser un breve contexto sobre por qué es necesario este cambio, sin comillas."
-    "Despúes Lista con viñetas de los cambios específicos realizados, agrupar los cambios relacionados entre sí y mencionar cualquier archivo eliminado o renombrado."
+    "La segunda linea debe estar en blanco. "
+    "La tercera linea debe ser un breve contexto sobre por qué es necesario este cambio, sin comillas. "
+    "Después, una lista con viñetas de los cambios específicos realizados, agrupar los cambios relacionados entre sí y mencionar cualquier archivo eliminado o renombrado. "
     "Devuelve ÚNICAMENTE el texto del commit, formato markdown y en español."
 )
 
