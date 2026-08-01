@@ -8,6 +8,11 @@ try:
 except ImportError:
     requests = None
 
+try:
+    import pyperclip
+except ImportError:
+    pyperclip = None
+
 from google import genai 
 
 PROMPT = (
@@ -18,6 +23,13 @@ PROMPT = (
     "Despúes Lista con viñetas de los cambios específicos realizados, agrupar los cambios relacionados entre sí y mencionar cualquier archivo eliminado o renombrado."
     "Devuelve ÚNICAMENTE el texto del commit, formato markdown y en español."
 )
+
+def copy_to_clipboard(text):
+    if pyperclip is None:
+        print("Error: La librería 'pyperclip' no está instalada. Ejecuta 'pip install pyperclip' para usar la opción --copy.")
+        return
+    pyperclip.copy(text)
+    print("✅ Contenido copiado al portapapeles.")
 
 def get_git_diff(repo_path):
     """Obtiene los cambios que están en el 'staging area' (después de hacer git add)."""
